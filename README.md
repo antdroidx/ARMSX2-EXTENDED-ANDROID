@@ -3,6 +3,17 @@
 An Android ARM64 build based on ARMSX2, with 128 MB EE RAM support for NCAA NEXT,
 Legacy/Current texture replacement methods, per-game settings and purple branding.
 
+## 0.2.7-alpha-test1 (experimental)
+
+Based on release 0.2.6, versionCode 128126. Repairs stale alpha-range metadata
+when asynchronous texture replacements update existing cached sources. Applies
+to every game, texture size and supported replacement format; pixels are unchanged.
+The existing NCAA atlas compatibility remains enabled for this first comparison.
+
+See the [investigation and device comparison plan](ALPHA_RENDERING_INVESTIGATION.md).
+This is a test build; correct alpha across all scenes has not yet been established.
+The package and production signing certificate match the existing Extended app.
+
 ## 0.2.5-RC4
 
 RC4 follows the tested RC4-test6 candidate. See [release notes](RELEASE_NOTES_RC4.md)

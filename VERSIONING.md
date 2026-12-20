@@ -1,5 +1,9 @@
 # Release numbering
 
+Alpha test 0.2.7-alpha-test1 uses Android versionCode 128126, based on release
+0.2.6. It retains the Extended package and production certificate. The test adds
+replacement alpha metadata coherence; visual acceptance on hardware is pending.
+
 Release 0.2.6 uses Android versionCode 128125, following 0.2.5-RC4
 (128124), test6 (128123) and published RC3 (128117). Package and production certificate remain
 unchanged. Increase versionCode for each newly distributed APK.
