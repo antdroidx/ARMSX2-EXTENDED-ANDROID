@@ -25,8 +25,8 @@ term is negative. For a white controller texel modulated to RGB (239,233,219) ov
 a yellow (255,255,0) destination, the equation yields (223,211,432.9), clipping blue
 to 255. This explains a route to the observed purple tint. Over a light background,
 dark source channels can instead become negative and clip to black. This is a
-specific, measurable compatibility mechanism; visual acceptance of the proposed
-renderer change remains pending.
+specific, measurable compatibility mechanism. The on-device comparison below
+tests that mechanism with identical captured GS input.
 
 ## Proposed change
 
@@ -61,9 +61,15 @@ combination, the excluded draw states, all texture-alpha bytes across multiple
 vertex alphas and source/destination colours against an independent convex
 interpolation reference, and the captured controller example.
 
-The source patch applies to all six pinned renderer/backend/shader files. These
-checks establish policy and scalar arithmetic, not complete GPU output. APK and
-on-device tests remain required. Shader blending can cost additional destination
+The source patch applies to all six pinned renderer/backend/shader files. A local
+glslang 16.7.0 check also compiled 64 full Vulkan/OpenGL ES shader variants across
+the compatibility flag, source/constant factor selection, render-target alpha
+scaling, destination format and alpha-test failure mode. For 32 disabled-path
+controls, Vulkan SPIR-V matched upstream byte-for-byte and OpenGL ES preprocessed
+shader tokens matched upstream. These checks establish source policy, compilation
+and scalar arithmetic; they do not replace GPU tests.
+
+Shader blending can cost additional destination
 copies, especially on drivers without ordered framebuffer reads; overlapping
 primitives and low-alpha edges require acceptance testing. Check menus, title,
 logos, numbers, bodies, gear, fades, effects and Basic/Maximum blending. Stable
@@ -72,3 +78,34 @@ release defaults should not change until those checks pass.
 This experiment couples opacity compatibility to the existing Legacy replacement
 selection. A separate setting may be appropriate before promoting it for packs
 that use legacy filenames but intentionally depend on GS factors above one.
+
+## Test3 device comparison (20 December 2026)
+
+GitHub Actions run [50686162446](https://github.com/antdroidx/ARMSX2-EXTENDED-ANDROID/actions/runs/50686162446)
+built commit `4aed1a91cd45faa8eafa063fe59d6293e25df4e6`. Independently verified
+versionCode 128128, package, ARM64 ABI, production signing certificate, checksum
+and all packaged DEX invocation widths. Installed it over Test2 on the connected
+Odin with the existing pack and PurpleVK driver. APK SHA-256:
+`a611b412b5e4e0bff4f0120d3f365a6327dbdb973806f62edde9f64539d37b02`.
+
+Replayed each of the four captured `.gs.zst` files directly through the Android
+frontend under Test2 and Test3. Native logs confirm the captured serial/CRC loaded
+the same game INI, replacement directory and Vulkan driver. Test2 reproduced the
+reported faults. Tested Test3 with the game override set to Maximum (5), then
+Basic (1) through the in-game UI. Both settings produced these visible changes:
+
+| Captured scene | Test2 | Test3, Basic and Maximum |
+| --- | --- | --- |
+| PRESS START title | Black/clipped background, red-orange artwork | Green background, orange jersey and visible shaded detail |
+| Controller selection | White controller tinted purple/blue | White/gray controller with colored Xbox buttons |
+| USC logo | Purple over the selection background | Cardinal red |
+| USC away uniform | Number 27 nearly black | Number 27 red; body, pants and gear remain visibly opaque in this preview |
+| WSU/Washington selection | Logos distorted by their backgrounds | Source colors restored in the captured layout |
+
+The normal library launch also reached the title with the corrected colors at
+Basic blending; its speed display showed 100% there. This is a title-screen
+observation, not a gameplay performance result. No PCSX2 reference capture,
+OpenGL device run, full match, low-alpha edge acceptance, or other-game/current-pack
+acceptance has been completed. These observations support this compatibility
+mechanism for the reported scenes, not universal PS2 rendering correctness.
+Raw captures and pack assets remain local and are not release attachments.
