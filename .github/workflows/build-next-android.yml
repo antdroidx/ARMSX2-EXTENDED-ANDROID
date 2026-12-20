@@ -103,6 +103,7 @@ jobs:
           python3 ../scripts/patch_crash_debugger.py
           python3 ../scripts/patch_game_exit.py
           python3 ../scripts/patch_touch_visibility.py
+          python3 ../scripts/patch_settings_quick_access.py
           python3 ../scripts/patch_no_intro.py
           python3 ../scripts/verify_lifecycle_source.py
           python3 ../scripts/patch_native_stop.py
@@ -360,11 +361,11 @@ jobs:
           BUILD_START=$(date +%s)
 
           # Android update ordering is independent of the public release label.
-          VERSION_CODE=128124
+          VERSION_CODE=128125
           case "$ENHANCEMENTS" in
-            none) VERSION_NAME=0.2.5-RC4-stopcpu; VARIANT=STOPCPU ;;
-            cpu) VERSION_NAME=0.2.5-RC4-cpu; VARIANT=CPU ;;
-            cpu-audio) VERSION_NAME=0.2.5-RC4; VARIANT=CPU-AUDIO ;;
+            none) VERSION_NAME=0.2.6-stopcpu; VARIANT=STOPCPU ;;
+            cpu) VERSION_NAME=0.2.6-cpu; VARIANT=CPU ;;
+            cpu-audio) VERSION_NAME=0.2.6; VARIANT=CPU-AUDIO ;;
             *) exit 1 ;;
           esac
           printf 'commit=%s\nvariant=%s\nversionCode=%s\nversionName=%s\n' "$GITHUB_SHA" "$VARIANT" "$VERSION_CODE" "$VERSION_NAME" > "$PWD/../../../out/build-info.txt"
