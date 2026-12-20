@@ -1,7 +1,7 @@
 # Release numbering
 
-Release candidate 0.2.5-RC4 uses Android versionCode 128124, following test6
-(128123) and published RC3 (128117). Package and production certificate remain
+Release 0.2.6 uses Android versionCode 128125, following 0.2.5-RC4
+(128124), test6 (128123) and published RC3 (128117). Package and production certificate remain
 unchanged. Increase versionCode for each newly distributed APK.
 
 The experimental_fastmem workflow input retains its historical name and defaults
