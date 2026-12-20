@@ -7,6 +7,13 @@ not the boundary of the problem. No device was connected during this investigati
 
 ## Device result and standalone comparison
 
+Test2 also failed on the connected Odin 3 Portal with custom Turnip, at Basic and
+Maximum blending. The user reports a dark START screen that briefly becomes
+correct after START, wrong number colours, background-dependent logos and a purple
+controller graphic. Four native GS dump/screenshot captures were collected using
+the existing app, with no diagnostic rendering modifications. The packet and pack
+alpha evidence motivates the [Legacy opacity experiment](LEGACY_OPACITY.md).
+
 The user reports that 0.2.7-alpha-test1 remains dark on the Odin 3 Portal using
 Vulkan, including Maximum blending after restarting the game. That build retained
 the old size-based atlas alpha conversion alongside the metadata repair. The

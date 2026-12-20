@@ -1,10 +1,10 @@
 # Release numbering
 
-Alpha test 0.2.7-alpha-test2 uses Android versionCode 128127, following test1
-(128126), based on release 0.2.6. It retains the Extended package and production
-certificate. It keeps the replacement alpha metadata repair and disables the
-former size-based atlas alpha conversion for a standalone comparison. Test1
-remained dark on the Odin 3 Portal, including Maximum Vulkan blending.
+Alpha test 0.2.7-alpha-test3 uses Android versionCode 128128, following test2
+(128127) and test1 (128126), based on release 0.2.6. It retains the Extended package
+and production certificate. It keeps the metadata repair and disables the old
+atlas pixel conversion. Test3 adds Legacy replacement opacity interpolation in
+Vulkan/OpenGL; tests 1 and 2 did not resolve the reported Odin colour faults.
 
 Release 0.2.6 uses Android versionCode 128125, following 0.2.5-RC4
 (128124), test6 (128123) and published RC3 (128117). Package and production certificate remain
