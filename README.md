@@ -3,12 +3,15 @@
 An Android ARM64 build based on ARMSX2, with 128 MB EE RAM support for NCAA NEXT,
 Legacy/Current texture replacement methods, per-game settings and purple branding.
 
-## 0.2.7-alpha-test1 (experimental)
+## 0.2.7-alpha-test2 (experimental)
 
-Based on release 0.2.6, versionCode 128126. Repairs stale alpha-range metadata
+Based on release 0.2.6, versionCode 128127. Repairs stale alpha-range metadata
 when asynchronous texture replacements update existing cached sources. Applies
 to every game, texture size and supported replacement format; pixels are unchanged.
-The existing NCAA atlas compatibility remains enabled for this first comparison.
+The former size-based NCAA atlas alpha conversion is disabled. The final source
+check requires the replacement loader to match pinned upstream without that
+conversion. Test 1 remained dark on the Odin 3 Portal, including Maximum Vulkan
+blending; this standalone comparison is diagnostic, not a confirmed visual fix.
 
 See the [investigation and device comparison plan](ALPHA_RENDERING_INVESTIGATION.md).
 This is a test build; correct alpha across all scenes has not yet been established.

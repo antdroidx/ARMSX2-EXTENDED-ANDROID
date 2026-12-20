@@ -1,8 +1,10 @@
 # Release numbering
 
-Alpha test 0.2.7-alpha-test1 uses Android versionCode 128126, based on release
-0.2.6. It retains the Extended package and production certificate. The test adds
-replacement alpha metadata coherence; visual acceptance on hardware is pending.
+Alpha test 0.2.7-alpha-test2 uses Android versionCode 128127, following test1
+(128126), based on release 0.2.6. It retains the Extended package and production
+certificate. It keeps the replacement alpha metadata repair and disables the
+former size-based atlas alpha conversion for a standalone comparison. Test1
+remained dark on the Odin 3 Portal, including Maximum Vulkan blending.
 
 Release 0.2.6 uses Android versionCode 128125, following 0.2.5-RC4
 (128124), test6 (128123) and published RC3 (128117). Package and production certificate remain

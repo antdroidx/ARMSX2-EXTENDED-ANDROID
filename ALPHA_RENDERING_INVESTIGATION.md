@@ -5,6 +5,20 @@ replacements, uniforms, numbers, menus, fades and framebuffer effects. Reported
 device: Odin 3 Portal, Vulkan. The NEXT 27 title artwork is one reproduction,
 not the boundary of the problem. No device was connected during this investigation.
 
+## Device result and standalone comparison
+
+The user reports that 0.2.7-alpha-test1 remains dark on the Odin 3 Portal using
+Vulkan, including Maximum blending after restarting the game. That build retained
+the old size-based atlas alpha conversion alongside the metadata repair. The
+combined change did not resolve the reported darkness; neither the metadata defect
+nor a blending-accuracy setting has been established as its cause.
+
+Test2 (versionCode 128127) retains the metadata repair and omits
+`patch_atlas_alpha.py`. The final source check compares `LoadReplacementTexture`
+with pinned upstream and rejects the atlas conversion markers. This isolates the
+repair from the old workaround. It does not introduce another brightness or alpha
+correction. Compare numbers/logos and player/gear opacity as well as the dark screen.
+
 ## Confirmed findings
 
 1. `scripts/patch_atlas_alpha.py` is an asset heuristic, not a renderer repair.
@@ -50,9 +64,10 @@ Local validation: applied to the pinned upstream source; the generated productio
 function compiled with MSVC C++17 `/W4 /WX` and passed the harness. The same
 harness rejects the old pointer-only behavior. The patched function also compiled
 for Android ARM64 using the installed NDK. Python tests passed (14 passed,
-2 existing compiler-dependent tests skipped). Full APK compilation and physical
-device rendering have not been performed. This change is not a universal visual
-fix claim.
+2 existing compiler-dependent tests skipped). Test1 subsequently passed full
+GitHub Actions APK compilation, signing and DEX audits, plus independent downloaded
+APK verification. The user's physical-device result is recorded above. This change
+is not a universal visual fix claim.
 
 ## Remaining investigation and acceptance
 
@@ -92,11 +107,11 @@ cannot have their intended alpha convention inferred reliably from dimensions,
 file format, or maximum alpha alone; a deliberately different convention needs
 explicit pack metadata or a documented compatibility mode.
 
-Retire the existing atlas heuristic only after an unmodified-pack comparison
-demonstrates correct numbers/logos as well as bodies/gear, menus, fades and effects.
-It is retained for now to avoid asserting an untested replacement for it. Test
-another game and a current-format pack too; a general fix must not depend on the
-NCAA serial or the Legacy filename mode.
+Test2 disables the atlas heuristic specifically for an experimental comparison.
+Acceptance still requires correct numbers/logos as well as bodies/gear, menus,
+fades and effects before changing a stable release. Test another game and a
+current-format pack too; a general fix must not depend on the NCAA serial or
+the Legacy filename mode.
 
 ## Source references
 
