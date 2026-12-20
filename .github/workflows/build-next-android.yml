@@ -102,6 +102,7 @@ jobs:
           python3 ../scripts/patch_step_resolution_verify.py
           python3 ../scripts/patch_crash_debugger.py
           python3 ../scripts/patch_game_exit.py
+          python3 ../scripts/patch_touch_visibility.py
           python3 ../scripts/patch_no_intro.py
           python3 ../scripts/verify_lifecycle_source.py
           python3 ../scripts/patch_native_stop.py
@@ -253,12 +254,12 @@ jobs:
           grep -n "not supported by the ARM64 EE recompiler" pcsx2/Memory.cpp && exit 1 || true
 
 
-      - name: Apply 64MB folder memory card geometry
+      - name: Verify upstream folder memory card geometry
         working-directory: src
         run: |
           set -euxo pipefail
           python3 ../scripts/patch_folder_memcard_64mb.py
-          grep -n "NCAA_NEXT_FOLDER_CARD_MB = 64" pcsx2/SIO/Memcard/MemoryCardFolder.cpp
+          grep -n 'EmuConfig.Mcd\[m_slot\], 0, enableFiltering' pcsx2/SIO/Memcard/MemoryCardFolder.cpp
 
       - name: Apply per-game texture replacement methods
         working-directory: src
