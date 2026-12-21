@@ -196,8 +196,9 @@ def patch(root=Path('.')):
     s = replace(s, anchor, '''	bool m_force_feedback_loop_layout = false;
 	bool m_declare_loop_per_draw = false;
 	bool m_loop_declared_in_pass = false;
-	void DeclareDrawFeedbackLoop(const GSHWDrawConfig& config, const PipelineSelector& pipe);
 ''' + anchor)
+    anchor = '\tbool BindDrawPipeline(const PipelineSelector& p);'
+    s = replace(s, anchor, anchor + '\n\tvoid DeclareDrawFeedbackLoop(const GSHWDrawConfig& config, const PipelineSelector& pipe);')
     source[header] = s
     anchor = 'VULKAN_DEVICE_ENTRY_POINT(vkCmdSetBlendConstants, true)'
     source[entry] = replace(source[entry], anchor, anchor + '\nVULKAN_DEVICE_ENTRY_POINT(vkCmdSetAttachmentFeedbackLoopEnableEXT, false)')

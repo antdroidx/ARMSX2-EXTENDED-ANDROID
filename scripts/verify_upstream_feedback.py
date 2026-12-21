@@ -16,6 +16,8 @@ def generate(root, output):
     assert RESOLVE.rstrip() in cpp and DECLARE in cpp
     assert 'm_force_feedback_loop_layout || !m_optional_extensions.vk_ext_rasterization_order_attachment_access' in header
     assert 'bool m_force_feedback_loop_layout = false;' in header
+    # PipelineSelector is nested; parameter declarations cannot precede its type.
+    assert header.index('struct alignas(8) PipelineSelector') < header.index('void DeclareDrawFeedbackLoop(')
     assert 'vkCmdSetAttachmentFeedbackLoopEnableEXT != nullptr' in cpp
     assert cpp.count('DeclareDrawFeedbackLoop(config, pipe);') == 4
     # Every bind of these TFX selectors is followed by the declaration, including
