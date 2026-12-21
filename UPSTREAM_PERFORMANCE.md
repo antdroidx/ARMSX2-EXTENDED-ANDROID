@@ -96,3 +96,27 @@ and pipeline caches and several interleaved runs. Measure uncapped emulation
 speed/frame time, not just capped 60 FPS. Check cold boot, save/load, repeated
 close/relaunch and all four alpha scenes. A faster replay alone is not proof of
 faster gameplay. Keep perf-test1 experimental until this comparison is complete.
+
+## Build result
+
+[Actions 50702127505](https://github.com/antdroidx/ARMSX2-EXTENDED-ANDROID/actions/runs/50702127505)
+passed at `3888795f26f9c5934415c64701d2237c7374e0ae`, including source/host
+checks, ASan/UBSan lookup tests, Android ARM64 compilation, full release build,
+signing and APK bytecode audits. Downloaded and independently verified the
+production certificate, package/version (128129 / 0.2.7-perf-test1), ARM64 ABI,
+checksum and all packaged DEX invocation widths. Build metadata confirms
+`upstreamGsEfficiency=true`, `legacyReplacementOpacity=true` and
+`atlasAlphaConversion=false`.
+
+APK SHA-256: `be74f3835fc080f787c068679b65ed32516baa10d6e5753a1f8271f2ec5a1b3b`.
+This APK has not been installed or benchmarked on the connected Odin; no device
+speed gain or cache/resource-lifecycle acceptance is claimed yet.
+
+Additional CPU candidates inspected, not included: upstream
+[eeac21ee](https://github.com/ARMSX2/ARMSX2/commit/eeac21eeb31bd827e0354c645d895ebe474b4340)
+reduces IOP callee-saved register traffic under a checked register-pool contract;
+[514d6dfd](https://github.com/ARMSX2/ARMSX2/commit/514d6dfdce238b024ec83e4d1272610964a9ab06)
+batches COP2 MAC/STATUS updates across runs and touches synchronization seams,
+allocator pools and compile-state snapshots. Their dependencies and guest-state
+equivalence need their own audit; the IOP commit's M2 measurements are not Android
+or NEXT results.
