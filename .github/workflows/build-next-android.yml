@@ -279,6 +279,16 @@ jobs:
           python3 ../scripts/verify_replacement_alpha_passthrough.py
           python3 ../scripts/patch_cover_launch_128111.py
 
+      - name: Backport upstream GS lookup and VMA efficiencies
+        working-directory: src
+        run: |
+          set -euo pipefail
+          python3 ../scripts/patch_upstream_gs_efficiency.py
+          python3 ../scripts/verify_upstream_gs_efficiency.py
+          PYTHONPATH=../scripts python3 -c "from pathlib import Path; from verify_upstream_gs_efficiency import generated_harness; Path('upstream-gs-lookups.cpp').write_text(generated_harness())"
+          "$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang++" \
+            -std=c++17 -Wall -Wextra -Werror -c upstream-gs-lookups.cpp -o upstream-gs-lookups.o
+
       - name: Cache replacement texture filenames
         working-directory: src
         run: |
@@ -367,16 +377,16 @@ jobs:
           (cd ../.. && python3 ../scripts/verify_replacement_alpha_passthrough.py)
 
           # Android update ordering is independent of the public release label.
-          VERSION_CODE=128128
+          VERSION_CODE=128129
           case "$ENHANCEMENTS" in
-            none) VERSION_NAME=0.2.7-alpha-test3-stopcpu; VARIANT=STOPCPU ;;
-            cpu) VERSION_NAME=0.2.7-alpha-test3-cpu; VARIANT=CPU ;;
-            cpu-audio) VERSION_NAME=0.2.7-alpha-test3; VARIANT=CPU-AUDIO ;;
+            none) VERSION_NAME=0.2.7-perf-test1-stopcpu; VARIANT=STOPCPU ;;
+            cpu) VERSION_NAME=0.2.7-perf-test1-cpu; VARIANT=CPU ;;
+            cpu-audio) VERSION_NAME=0.2.7-perf-test1; VARIANT=CPU-AUDIO ;;
             *) exit 1 ;;
           esac
           printf 'commit=%s\nvariant=%s\nversionCode=%s\nversionName=%s\n' "$GITHUB_SHA" "$VARIANT" "$VERSION_CODE" "$VERSION_NAME" > "$PWD/../../../out/build-info.txt"
           printf 'experimentalFastmem=%s\n' '${{ inputs.experimental_fastmem }}' >> "$PWD/../../../out/build-info.txt"
-          printf 'atlasAlphaConversion=false\nreplacementAlphaTracking=true\nlegacyReplacementOpacity=true\n' >> "$PWD/../../../out/build-info.txt"
+          printf 'atlasAlphaConversion=false\nreplacementAlphaTracking=true\nlegacyReplacementOpacity=true\nupstreamGsEfficiency=true\n' >> "$PWD/../../../out/build-info.txt"
 
           ./gradlew :app:assembleGithubRelease \
             -Parmsx2.applicationId=com.armsx2.ncaanext \
@@ -388,7 +398,7 @@ jobs:
             --stacktrace
 
           BUILT_APK="$PWD/app/build/outputs/apk/github/release/app-github-release.apk"
-          FINAL_APK="$PWD/../../../out/ARMSX2-Extended-v0.2.7-alpha-test3-${VARIANT}.apk"
+          FINAL_APK="$PWD/../../../out/ARMSX2-Extended-v0.2.7-perf-test1-${VARIANT}.apk"
           test -f "$BUILT_APK"
           cp -f "$BUILT_APK" "$FINAL_APK"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
@@ -414,7 +424,7 @@ jobs:
         if: inputs.validate_only != true
         uses: actions/upload-artifact@v4
         with:
-          name: ARMSX2-Extended-alpha-test3-${{ github.event_name == 'push' && 'cpu-audio' || inputs.enhancements || 'none' }}-production-apk
+          name: ARMSX2-Extended-perf-test1-${{ github.event_name == 'push' && 'cpu-audio' || inputs.enhancements || 'none' }}-production-apk
           path: out/*
           retention-days: 3
           if-no-files-found: error

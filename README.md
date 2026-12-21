@@ -3,6 +3,13 @@
 An Android ARM64 build based on ARMSX2, with 128 MB EE RAM support for NCAA NEXT,
 Legacy/Current texture replacement methods, per-game settings and purple branding.
 
+## 0.2.7-perf-test1 (experimental)
+
+Retains alpha-test3's color compatibility and adds two upstream GS efficiencies:
+last-palette/TFX-pipeline lookup caches and one VMA frame-index update per present.
+VersionCode 128129. No device FPS gain is claimed yet. See the
+[upstream comparison and acceptance plan](UPSTREAM_PERFORMANCE.md).
+
 ## 0.2.7-alpha-test3 (experimental)
 
 Based on release 0.2.6, versionCode 128128. Repairs stale alpha-range metadata

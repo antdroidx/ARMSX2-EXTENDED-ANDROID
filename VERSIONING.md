@@ -1,5 +1,10 @@
 # Release numbering
 
+Performance test 0.2.7-perf-test1 uses versionCode 128129 after alpha-test3.
+It preserves the production package/certificate and alpha compatibility while
+backporting upstream palette/pipeline lookup caches and per-frame VMA updates.
+It remains an experimental comparison until measured on-device.
+
 Alpha test 0.2.7-alpha-test3 uses Android versionCode 128128, following test2
 (128127) and test1 (128126), based on release 0.2.6. It retains the Extended package
 and production certificate. It keeps the metadata repair and disables the old
