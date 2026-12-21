@@ -5,6 +5,16 @@ faster; no controlled speed comparison has established the gain. Perf-test2 keep
 that build's changes and adds the next upstream graphics path on a separate branch,
 `codex/upstream-feedback-test2`.
 
+Latest device feedback: perf-test2 seems unchanged or possibly slower than
+perf-test1. This is a preliminary subjective result, without matched timings or
+the new route's startup log. No NEXT speedup is established; keep perf-test1 as
+the baseline and do not promote the feedback experiment on this evidence.
+For the next comparison, disable Hardware AA1 in both runs, then compare Texture
+Barriers Auto versus Off in the same warmed, uncapped scene, restarting the game
+after each setting change. This controls the AA1 capability difference described
+below. The startup log is needed to distinguish dynamic declaration from the
+potentially slower pipeline-flag fallback.
+
 ## Upstream source and scope
 
 Backport/adaptation of ARMSX2
