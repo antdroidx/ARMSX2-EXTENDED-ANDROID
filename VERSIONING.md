@@ -1,5 +1,10 @@
 # Release numbering
 
+Performance test 0.2.7-perf-test2 uses versionCode 128130 after perf-test1.
+It adds the upstream barrier-kept Turnip feedback path with its dynamic declaration
+and synchronization dependencies, retaining alpha-test3 and perf-test1 changes.
+It uses the same production package/certificate and needs GPU acceptance.
+
 Performance test 0.2.7-perf-test1 uses versionCode 128129 after alpha-test3.
 It preserves the production package/certificate and alpha compatibility while
 backporting upstream palette/pipeline lookup caches and per-frame VMA updates.

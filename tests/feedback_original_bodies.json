@@ -1,0 +1,6 @@
+{
+  "void GSDeviceVK::SendHWDraw(": "25b70c0753d2682749b375d09b5d39d0eb4443729b0846eaac0cbfb64c14659c",
+  "VkImageMemoryBarrier GSDeviceVK::GetColorBufferFeedbackBarrier(": "540c486c392ebc3485a3fc6ad2872c3ed096b88da9e133e01c8e2aadda76ab51",
+  "VkImageMemoryBarrier GSDeviceVK::GetDepthStencilBufferFeedbackBarrier(": "168ae0898b7de5caed32e103d2a91ff015f1c3da712edaa82457be47f295b1ce",
+  "VkDependencyFlags GSDeviceVK::GetFeedbackBarrierDependencyFlags(": "85728a7cd7e17192b0e6af3ff6b705c8626adf68277545c5c7bfd0604c41c906"
+}

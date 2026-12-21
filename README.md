@@ -3,6 +3,14 @@
 An Android ARM64 build based on ARMSX2, with 128 MB EE RAM support for NCAA NEXT,
 Legacy/Current texture replacement methods, per-game settings and purple branding.
 
+## 0.2.7-perf-test2 (experimental)
+
+Adds the upstream barrier-kept declared color-feedback path for eligible Turnip
+Adreno 7xx/8xx profiles, including dynamic per-draw declarations where supported.
+Retains perf-test1, the Legacy opacity correction and 128 MB support. VersionCode
+128130. GPU correctness/performance acceptance is pending; see
+[Turnip feedback integration](TURNIP_FEEDBACK.md).
+
 ## 0.2.7-perf-test1 (experimental)
 
 Retains alpha-test3's color compatibility and adds two upstream GS efficiencies:
