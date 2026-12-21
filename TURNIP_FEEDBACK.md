@@ -90,6 +90,11 @@ MSVC with warnings as errors; the harness compiles for Android ARM64. CI also ru
 ASan/UBSan and the complete APK build. These are policy/command models, **not
 physical-driver execution or pixel-equivalence proof**.
 
+Additional NDK ARM64 syntax checks pass for the actual `GSDeviceVK.cpp`,
+`VKLoader.cpp` and `GSUtil.cpp` translation units with real project headers and
+the Legacy/cache patches applied. This preflight omits optional Rust integration;
+the complete release build checks the production configuration.
+
 No Android device was connected during implementation. On the actual driver,
 compare the title, logos, USC numbers, controller, bodies/gear, shadows, AA1,
 effects, save/load and repeated launches against perf-test1. Check a full game,
@@ -106,3 +111,26 @@ This does not disable the Legacy color correction.
 Texture-lookup memoization, readback scheduling and CPU register/flag changes from
 the wider audit are not mixed into this candidate. They need separate dependency
 and acceptance work so a result here can be attributed to this route.
+
+## Published build
+
+[Actions 50709589279](https://github.com/antdroidx/ARMSX2-EXTENDED-ANDROID/actions/runs/50709589279)
+passed at `478891cc9ba0c4fce2750844b09ec551eb087407`, including sanitizer/harness
+checks, ARM64 compilation, the complete production release build, signing and DEX
+audits. The downloaded APK independently passed certificate, package/version
+(128130 / 0.2.7-perf-test2), non-debuggable status, ARM64 ABI, checksum and every
+packaged DEX invocation check. Its native library contains the feedback route,
+fallback diagnostic and dynamic-declaration entry point. Build metadata confirms
+`turnipDeclaredFeedback=true`, `upstreamGsEfficiency=true`,
+`legacyReplacementOpacity=true` and `atlasAlphaConversion=false`.
+
+[Direct test APK](https://github.com/antdroidx/ARMSX2-EXTENDED-ANDROID/releases/download/v0.2.7-perf-test2/ARMSX2-Extended-v0.2.7-perf-test2.apk)
+is published as a prerelease with the production package/certificate. Its GitHub
+asset digest matches the locally verified SHA-256:
+`5ac4f0e3d7e7fd8dec092e32e130ed793698a63887a05cd31d06e4e2712eb224`.
+The tag points to the compiled commit above; this build record is a documentation
+follow-up. Stable latest remains v0.2.6.
+
+The user confirms their working perf-test1 comparison used custom Turnip on the
+Fold. Keep that driver version for the next comparison. No device is connected;
+this candidate has no on-device rendering or speed acceptance yet.
