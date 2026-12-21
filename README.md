@@ -3,6 +3,21 @@
 An Android ARM64 build based on ARMSX2, with 128 MB EE RAM support for NCAA NEXT,
 Legacy/Current texture replacement methods, per-game settings and purple branding.
 
+## 0.2.7
+
+Corrects Legacy replacement-texture opacity and asynchronous alpha metadata,
+including the dark title, uniform numbers, logos and controller colors reported
+with NCAA NEXT packs. The old size-based atlas alpha conversion is disabled;
+texture pixels, alpha tests and stored alpha remain unchanged.
+
+Includes the tested perf-test1 palette/pipeline lookup efficiencies and per-frame
+VMA update. The experimental Turnip feedback path from perf-test2 is excluded
+following slower device feedback. Existing settings and 128 MB support remain.
+
+[Download 0.2.7](https://github.com/antdroidx/ARMSX2-EXTENDED-ANDROID/releases/tag/v0.2.7)
+and see the [release notes](RELEASE_NOTES_0.2.7.md). VersionCode 128131 updates over
+0.2.6 and all 0.2.7 test builds using the existing production package/certificate.
+
 ## 0.2.7-perf-test1 (experimental)
 
 Retains alpha-test3's color compatibility and adds two upstream GS efficiencies:

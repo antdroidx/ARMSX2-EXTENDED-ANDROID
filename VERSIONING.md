@@ -1,5 +1,11 @@
 # Release numbering
 
+Release 0.2.7 uses versionCode 128131, above perf-test2 (128130), perf-test1
+(128129) and the alpha tests. It promotes the tested alpha correction and
+perf-test1 efficiencies; the experimental Turnip feedback port is excluded.
+The production package and signing certificate remain unchanged. Saved settings
+are preserved, including Hardware AA1 and Texture Barriers choices.
+
 Performance test 0.2.7-perf-test1 uses versionCode 128129 after alpha-test3.
 It preserves the production package/certificate and alpha compatibility while
 backporting upstream palette/pipeline lookup caches and per-frame VMA updates.
