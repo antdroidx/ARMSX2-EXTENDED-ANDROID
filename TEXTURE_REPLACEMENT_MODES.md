@@ -1,5 +1,11 @@
 # Per-game texture replacement modes
 
+Experimental alpha-test3 also uses Legacy selection to enable conventional
+opacity for replacement draws using standard source-alpha interpolation. This
+adds no texture conversion or size rules. See [Legacy opacity](LEGACY_OPACITY.md)
+for the exact scope and acceptance limits; the historical implementation below
+describes the released hashing-only behaviour.
+
 Implemented in the RC3 test candidate. Device validation is still required.
 
 Add **Texture replacement method** beside the texture-pack switch in Graphics:
